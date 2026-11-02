@@ -1,0 +1,49 @@
+[project]
+name = "strands-viz"
+version = "0.1.0"
+description = "Record and visualize Strands Agents multi-agent workflows (Graph, Swarm)."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Konstantinos Siaterlis" }]
+keywords = ["strands", "strands-agents", "agents", "multi-agent", "visualization", "observability"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+requires-python = ">=3.10"
+dependencies = ["strands-agents>=1.62.0", "pydantic>=2"]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn>=0.29"]
+
+[project.urls]
+Homepage = "https://github.com/siakon89/strands-viz"
+Source = "https://github.com/siakon89/strands-viz"
+
+[project.scripts]
+strands-viz = "strands_viz.cli:main"
+
+[tool.pytest.ini_options]
+# Test graphs set no execution limits on purpose; Strands warns about it on every build.
+filterwarnings = ["ignore:graph has no max_node_executions:UserWarning"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/strands_viz"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/src", "/tests", "/README.md", "/LICENSE", "/docs"]
+exclude = ["__pycache__", "*.pyc"]
+
+[tool.coverage.report]
+exclude_also = ["^\\s+\\.\\.\\.$"]

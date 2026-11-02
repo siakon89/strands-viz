@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Environment / secrets
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# strands-viz run files
+.strands-viz/
+docs/tutorial/mini-run.jsonl
+
+# Packaging
+dist/
+build/
+*.egg-info/

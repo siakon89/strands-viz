@@ -1,0 +1,6 @@
+class RunNotFoundError(LookupError):
+    ...
+
+
+class CorruptRunError(ValueError):
+    ...

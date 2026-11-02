@@ -1,0 +1,31 @@
+# Builds both images from GitHub (STRANDS_VIZ_REF picks a branch, tag or commit): this file is all you need.
+# To build from a clone of the repo instead, add: -f docker-compose.local.yml
+services:
+  api:
+    build:
+      context: https://github.com/siakon89/strands-viz.git#${STRANDS_VIZ_REF:-main}
+    expose:
+      - "8765"
+    volumes:
+      - type: bind
+        source: ${STRANDS_VIZ_DIR:-.}/.strands-viz
+        target: /data/.strands-viz
+        read_only: true
+        bind:
+          create_host_path: false
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/api/health')"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  ui:
+    build:
+      context: https://github.com/siakon89/strands-viz.git#${STRANDS_VIZ_REF:-main}:frontend
+    ports:
+      - "127.0.0.1:${STRANDS_VIZ_PORT:-8765}:80" # localhost only: runs contain prompts and model output
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped

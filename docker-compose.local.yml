@@ -1,0 +1,7 @@
+services:
+  api:
+    build:
+      context: .
+  ui:
+    build:
+      context: ./frontend
